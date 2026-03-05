@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Appointment List</h2>
+
+<a href="{% url 'add_appointment' %}">Add Appointment</a>
+
+<br><br>
+
+<table border="1">
+
+<tr>
+<th>Patient</th>
+<th>Doctor</th>
+<th>Date</th>
+<th>Time</th>
+<th>Actions</th>
+</tr>
+
+{% for appointment in appointments %}
+
+<tr>
+
+<td>{{ appointment.patient }}</td>
+<td>{{ appointment.doctor }}</td>
+<td>{{ appointment.appointment_date }}</td>
+<td>{{ appointment.appointment_time }}</td>
+
+<td>
+
+<a href="{% url 'update_appointment' appointment.id %}">Edit</a>
+
+<a href="{% url 'delete_appointment' appointment.id %}">Delete</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
